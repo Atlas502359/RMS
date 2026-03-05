@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GastroSync | Premium Restaurant Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i data-lucide="chef-hat"></i>
+                <span>GastroSync</span>
+            </div>
+            <nav>
+                <a href="#" class="nav-link active" data-section="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link" data-section="tables">
+                    <i data-lucide="grid"></i>
+                    <span>Tables</span>
+                </a>
+                <a href="#" class="nav-link" data-section="kitchen">
+                    <i data-lucide="flame"></i>
+                    <span>Kitchen</span>
+                </a>
+                <a href="#" class="nav-link" data-section="menu">
+                    <i data-lucide="utensils"></i>
+                    <span>Menu</span>
+                </a>
+                <a href="#" class="nav-link" data-section="history">
+                    <i data-lucide="history"></i>
+                    <span>History</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="section-title">Dashboard</h1>
+                <div class="header-actions">
+                    <div class="date-display" id="current-date">--:--</div>
+                    <button class="btn btn-secondary" id="refresh-btn">
+                        <i data-lucide="refresh-cw"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-area" id="content-area">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i data-lucide="dollar-sign"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-label">Today's Sales</span>
+                                <span class="stat-value" id="stat-sales">₹0.00</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i data-lucide="layout-grid"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-label">Active Tables</span>
+                                <span class="stat-value" id="stat-active-tables">0/12</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i data-lucide="clock"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-label">Pending Orders</span>
+                                <span class="stat-value" id="stat-pending-orders">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i data-lucide="check-circle"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-label">Completed</span>
+                                <span class="stat-value" id="stat-completed-orders">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon yellow"><i data-lucide="bell"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-label">To be served</span>
+                                <span class="stat-value" id="stat-to-be-served">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tables Section -->
+                <section id="tables-section">
+                    <div class="section-header">
+                        <h2>Table Layout</h2>
+                        <div class="status-legend">
+                            <span class="legend-item"><span class="dot available"></span> Available</span>
+                            <span class="legend-item"><span class="dot occupied"></span> Occupied</span>
+                            <span class="legend-item"><span class="dot reserved"></span> Reserved</span>
+                        </div>
+                    </div>
+                    <div class="tables-grid" id="tables-grid">
+                        <!-- Tables will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- Kitchen Section -->
+                <section id="kitchen-section">
+                    <div class="kitchen-grid" id="kitchen-grid">
+                        <!-- Kitchen orders will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- Menu Management Section -->
+                <section id="menu-section">
+                    <div class="section-header">
+                        <h2>Menu Management</h2>
+                        <button class="btn btn-primary" id="add-menu-item-btn">
+                            <i data-lucide="plus"></i> Add Item
+                        </button>
+                    </div>
+                    <div class="menu-list-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="menu-table-body">
+                                <!-- Menu items will be rendered here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- History Section -->
+                <section id="history-section">
+                    <div class="history-filters">
+                        <div class="filter-group">
+                            <label>Filter by Table</label>
+                            <select id="history-table-filter">
+                                <option value="all">All Tables</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Filter by Date</label>
+                            <input type="date" id="history-date-filter">
+                        </div>
+                    </div>
+                    <div class="history-list mt-20" id="history-list">
+                        <!-- History items will be rendered here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Modals -->
+        <div class="modal" id="order-modal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h3 id="modal-table-title">Order for Table #</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="order-layout">
+                    <div class="menu-browser">
+                        <div class="category-tabs" id="menu-category-tabs">
+                            <!-- Categories will be rendered here -->
+                        </div>
+                        <div class="menu-items-grid" id="modal-menu-grid">
+                            <!-- Items will be rendered here -->
+                        </div>
+                    </div>
+                    <div class="order-summary">
+                        <div class="summary-section">
+                            <h4>Current Order (Kitchen)</h4>
+                            <div class="order-items-list" id="order-items-list">
+                                <!-- Items to be sent to kitchen -->
+                            </div>
+                            <div class="order-footer">
+                                <button class="btn btn-primary full-width" id="send-to-kitchen-btn">Send to
+                                    Kitchen</button>
+                            </div>
+                        </div>
+
+                        <div class="summary-section">
+                            <h4>Confirmed Bill (Served)</h4>
+                            <div class="order-items-list" id="bill-items-list">
+                                <!-- Served items ready for billing -->
+                            </div>
+                            <div class="order-footer">
+                                <div class="order-total">
+                                    <span>Bill Total:</span>
+                                    <span id="order-total-value">₹0.00</span>
+                                </div>
+                                <button class="btn btn-success full-width mt-10" id="generate-bill-btn">Generate
+                                    Bill</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add/Edit Menu Modal -->
+        <div class="modal" id="menu-modal">
+            <div class="modal-content small">
+                <div class="modal-header">
+                    <h3 id="menu-modal-title">Add Menu Item</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <form id="menu-item-form">
+                    <input type="hidden" id="menu-item-id">
+                    <div class="form-group">
+                        <label>Item Name</label>
+                        <input type="text" id="menu-item-name" required placeholder="e.g. Margherita Pizza">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="menu-item-category" required>
+                            <option value="Starters">Starters</option>
+                            <option value="Main Course">Main Course</option>
+                            <option value="Drinks">Drinks</option>
+                            <option value="Desserts">Desserts</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" id="menu-item-price" step="0.01" required placeholder="0.00">
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">Save Item</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bill Modal -->
+        <div class="modal" id="bill-modal">
+            <div class="modal-content small printable">
+                <div class="bill-receipt" id="bill-receipt">
+                    <!-- Bill content will be rendered here -->
+                </div>
+                <div class="modal-actions no-print">
+                    <button class="btn btn-primary full-width" onclick="window.print()">Print Bill</button>
+                    <button class="btn btn-secondary full-width mt-10" id="close-bill-btn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
